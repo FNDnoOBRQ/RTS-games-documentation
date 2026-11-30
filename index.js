@@ -96,7 +96,7 @@ app.get('/error', (req, res)=>{
     })
 });
 
-
+ 
 app.get('/potwierdzenie', (req, res) =>{
     fs.writeFile('error.txt', "", err=>{if(err) throw err;});
     res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Potwierdzenie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Message has been accepted!<br></h1><a href="/">Powrót</a></body></html>`);
@@ -125,7 +125,7 @@ app.post('/wynikPreferencji', (req, res) =>{
 
 app.get('/ostatecznyWynikPreferecji', (req, res)=>{
     res.send(`
-        <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cookies</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}ol > li{background-color: black;color: ghostwhite;}a{background-color: balck;color: ghostwhite;text-decoration: none;}button{background-color: transparent;border: 1px solid azure;        }</style></head><body><h3>Cookies:</h3><ol start='999'><li>${req.cookies.kategoria}</li><li>${req.cookies.cookie1}</li></ol><br><button><a href='/usunCiasteczka'>Delete cookies</a></button></body></html>`);
+        <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cookies</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}ol > li{background-color: black;color: ghostwhite;}a{background-color: balck;color: ghostwhite;text-decoration: none;}button{background-color: transparent;border: 1px solid azure;        }</style></head><body><h3>Cookies:</h3><ol start='999'><li>${req.cookies.kategoria}</li><li>${req.cookies.cookie1}</li></ol><br><button><a href='/usunCiasteczka'>Delete cookies</a></button></body></html>`);
 });
 
 app.get('/preferencje', (req, res) => {
@@ -147,7 +147,7 @@ app.get('/pobierz', (req, res) =>{
 
 //danes path
 app.all('/dane', (req, res)=>{
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Żądanie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Informacja:<br></h1>
+    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Żądanie</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Informacja:<br></h1>
         <p>Metoda żądania: ${req.method}</p><br>
         <p>Adres żądania: ${req.originalUrl}</p><br>
         <p>Ip klienta: ${req.ip}</p><br><br>
@@ -156,7 +156,7 @@ app.all('/dane', (req, res)=>{
 
 //status's path
 app.get('/status', (req, res)=>{
-    res.set('X-Serwis', "MojaStrona").send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moja Strona</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Serwer działa poprawnie!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.set('X-Serwis', "MojaStrona").send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moja Strona</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Serwer działa poprawnie!<br></h1><a href="/">Powrót</a></body></html>`);
 });
 
 //opis's path
@@ -174,7 +174,7 @@ app.get('/api', (req, res) =>{
 //Except this one...
 
 app.use('/{:anything}', (req, res) => {
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NotFound :(</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}a{text-decoration: none;}</style></head><body><h1>404 Not found!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NotFound :(</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}a{text-decoration: none;}</style></head><body><h1>404 Not found!<br></h1><a href="/">Powrót</a></body></html>`);
 });
 
 

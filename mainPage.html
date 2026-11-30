@@ -6,7 +6,16 @@
     <title>RTS games</title>
     <link rel="icon" type="image/x-icon" href='icon.png'>
 
+
     <style>
+        @font-face {
+            font-family: BlackDivision;
+            src: url(BlackDivision-Regular.ttf);
+        }
+        @font-face {
+            font-family: MerryCold;
+            src: url(MerryColdDEMO.otf);
+        }
         *{
     padding: 0;
     margin: 0;
@@ -58,15 +67,46 @@ a{
     text-decoration: none;
     color: aliceblue;
 }
-.showMenu{
+.showMenu {
     width: 40px;
     height: 40px;
     background-color: transparent;
-    border-radius: 50%;
+    border-radius: 30%;
     border: 1px solid black;
     font-size: large;
-
     transition: 0.5s;
+    position: relative;
+}
+
+button.showMenu span {
+    display: inline-block;
+    width: 70%;
+    height: 2px;
+    background: #000;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+button.showMenu span:before,
+button.showMenu span:after {
+    content: '';
+    display: inline-block;
+    width: 100%;
+    height: 2px;
+    background: #000;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+button.showMenu span:before {
+    top: -7px;
+}
+
+button.showMenu span:after {
+    top: 7px;
 }
 
 main{
@@ -76,8 +116,11 @@ main{
     align-items: center;
     margin-top: 50px;
 }
-main h2{
+main h1{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    /* font-family: MerryCold; */
+    font-size: 50px;
+    margin-bottom: 50px;
 }
 main p{
     margin: 20px auto 40px auto;
@@ -85,6 +128,7 @@ main p{
     font-size: large;
     letter-spacing: 2px;
     word-spacing: 4px;
+    font-family: BlackDivision;
 }
 main hr{
     width: 60%;
@@ -111,6 +155,10 @@ main hr{
 
         transition: 0.4s;
     }
+    section > p{
+        font-family: BlackDivision;
+        font-size: 20px;
+    }
     section:nth-of-type(even){
         float: right;
     }
@@ -121,7 +169,7 @@ main hr{
 
     section > h3{
         font-style: bold;
-        font-size: 25px;
+        font-size: 30px;
         padding-bottom: 10px;
     }
 
@@ -156,7 +204,7 @@ main hr{
         <div><a href="/dane">Informacje o ządaniu</a></div>
         <div><a href="/status">Status serwera</a></div>
     </nav>
-    <button onclick="showMenu()" class="showMenu">.</button>
+    <button onclick="showMenu()" class="showMenu"><span></span></button>
     <main>
         <h1>Most popular RTS games of all time!</h1>
         <p>On this page you are going to find a few of most popular and fastinating real time strategy games of last 40 years. Maybe that games are unknown for you, but I am sure that most off people have heard or even played this games. Games, which are were selected to be on this page have got saled over millions copies and for today are still populars for their community. May be someone disagree with my opinion and it's normal. Almost all games one this page are most popular and valueble for me, which mean that you can have your own opinion about, which RTS games you like the most.</p>
@@ -185,12 +233,12 @@ main hr{
     <script>
         const nav = document.getElementById('nav');
         let button = document.querySelector("button");
-        const arrows = ["↓","↑"];
+        // const arrows = ["↓","↑"];
         let counter = 0;
-        button.innerHTML = arrows[0];
+        // button.innerHTML = arrows[0];
         function showMenu(){
             counter += 1;
-            button.innerHTML = arrows[counter%2];
+            // button.innerHTML = arrows[counter%2];
             if(counter%2!=0){
                 nav.style.transform = "translateY(0px)";
             }
