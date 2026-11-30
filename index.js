@@ -10,22 +10,22 @@ app.use(express.static(__dirname));
 app.use(express.urlencoded({extended: true}));
 app.use(cookieParser());
 
-app.get('/wyszukaj/{:optionalArgument}', (req, res) => {    
+app.get('/szukaj/{:optionalArgument}', (req, res) => {    
     res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Potwierdzenie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h3>Przykład zastosowania \'encodeUri\':</h3><p>${req.params.optionalArgument}<p><a href="/">Powrót</a></body></html>`);
 });
 
-app.get('/wyszukaj', (req, res)=>{
+app.get('/szukaj', (req, res)=>{
     const thisPath = req.query.input;
     if(thisPath != null && thisPath != ""){
         const parametrs = new URLSearchParams({
             userInput: req.query.input,
             myOwnArgument: Math.floor(Math.random()*100+1) + "abcdefghij"[Math.floor(Math.random()*10)],
         });
-        const newPath = `/wyszukaj/${encodeURI(parametrs.toString())}`;
+        const newPath = `/szukaj/${encodeURI(parametrs.toString())}`;
         switch(thisPath){
             case "starcraft2":
             case "StarCraft2":
-            case "StarCraft2":
+            case "Starcraft2":
             case "StarCraft 2":                
                 res.redirect('/informacje/10');
                 break;
@@ -51,8 +51,8 @@ app.get('/wyszukaj', (req, res)=>{
 })
 
 
-app.get('/informacje/:gameName', (req, res)=>{
-    const id = req.params.gameName;
+app.get('/informacje/:id', (req, res)=>{
+    const id = req.params.id;
     switch(id){
         case "10":
             res.sendFile(path.join(__dirname, "starcraft2.html"));
@@ -88,7 +88,7 @@ app.post('/sprawdzaniePol', (req, res)=>{
 });
 
 
-//temporary, secondary path to create an error and write it on kontakt page....
+//temporary, secondary path to throw an error and write it on kontakt page.... with fetch :)
 app.get('/error', (req, res)=>{
     fs.readFile("error.txt", 'utf8', (e, data)=>{
         if(e){throw e;}
@@ -147,14 +147,16 @@ app.get('/pobierz', (req, res) =>{
 
 //danes path
 app.all('/dane', (req, res)=>{
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Żądanie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Informacja:<br></h1><p>Metoda żądania: ${req.method}</p><br><p>Adres żądania: ${req.originalUrl}</p><br><p>Ip klienta: ${req.ip}</p><br><br><a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Żądanie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Informacja:<br></h1>
+        <p>Metoda żądania: ${req.method}</p><br>
+        <p>Adres żądania: ${req.originalUrl}</p><br>
+        <p>Ip klienta: ${req.ip}</p><br><br>
+        <a href="/">Powrót</a></body></html>`);
 });
 
 //status's path
 app.get('/status', (req, res)=>{
-    res.set('X-Serwis', "MojaStrona").send(`
-        <!DOCTYPE html>
-<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moja Strona</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Serwer działa poprawnie!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.set('X-Serwis', "MojaStrona").send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moja Strona</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Serwer działa poprawnie!<br></h1><a href="/">Powrót</a></body></html>`);
 });
 
 //opis's path
@@ -171,7 +173,7 @@ app.get('/api', (req, res) =>{
 
 //Except this one...
 
-app.all('/{:anything}', (req, res) => {
+app.use('/{:anything}', (req, res) => {
     res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NotFound :(</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}a{text-decoration: none;}</style></head><body><h1>404 Not found!<br></h1><a href="/">Powrót</a></body></html>`);
 });
 

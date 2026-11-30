@@ -1,1 +1,5 @@
-Hello World!
+Tytuł: 'Informator',
+data: undefined,
+zawartość: true,
+ważny: 'zupełnie nie',
+czy działa: 'Oczywiście!',
