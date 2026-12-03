@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StarCraft2</title>
     <style>
+        @font-face {
+            font-family: BlackDivision;
+            src: url(/assets/fonts/BlackDivision-Regular.ttf);
+        }
         *{
             margin: 0;
             padding: 0;
@@ -12,12 +16,18 @@
         img{
             width: 500px;
             border: 2px solid black;
-            border-radius: 5px;
+            border-radius: 15px;
         }
         body{
-            background-image: linear-gradient(to bottom, #00B9E8, #50C878);
+            background-image: linear-gradient(#8da9c4, #0b2545);
+            color: #eef4ed;
             overflow: auto;
-            height: auto
+            height: auto;
+            font-family: BlackDivision;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         div{
@@ -47,7 +57,7 @@
 
 
         .information{
-            flex-direction: column;
+            align-items: center;
             padding-bottom: 20px;
         }
         .information > p{
@@ -68,14 +78,26 @@
         }
         .end > a{
             font-size: 17px;
+            color: #8da9c4;
         }
         
+        section{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+        section > img{
+            position: relative;
+            width: 30vw;
+            height: 25vw;
+            margin: 5px;
+        }
 
     </style>
 </head>
 <body>
     <div class="start">
-        <img src="/starcraftMain.webp" alt="not applied">
+        <img src="/assets/images/starcraftMain.webp" alt="not applied">
         <h1>StarCraft 2</h1>
         <p>
             StarCraft 2 - is a real-time-stategy game, made in 2010 by 'Blizzard Entertainment', which also has a prequel with title <b>'StarCraft Brood war'</b>. 
@@ -90,7 +112,20 @@
             There are a lots of unique units with different goals. Someone attack ground units, someone flying units and someone even can heal.... On of the most iconic units is <b>Hydralisc</b>. <br>
             This unit belong to Zergs, he has fast attack speed, can attack both ground and flying units and is not expensive to create. <br><br><br>
         </p>
-        <img src="/Hydralisk.webp" alt="">
+        <section>
+        <img src="/assets/images/Hydralisk.webp" alt="">
+        <img src="/assets/images/Marine.webp" alt="">
+        <img src="/assets/images/Stalker.webp" alt="">
+        </section>
+
+        <p>Those units are the most popular units in this game. From left to right: Hydralisk, Marine, Stalker. 
+            <br><br>
+            Hydralisk - powerful ground unit which can attack both air and ground units. Has impressive movement speed, dps and health. 
+            <br><br>
+            Marine - basic Terran unit with low produce price similar attack like Hydralisk.
+            <br><br>
+            Stalker - very useful protoss unit with powerful ability "Blink". Has acceptable price, pretty good dps and similar to marine and hydralisc in attacks aspects.  
+        </p>
     </div>
     <div class="end">
         <h2>Editional informations:</h2>

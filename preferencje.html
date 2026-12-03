@@ -4,86 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preferencje</title>
-    <style>
+   <style>
         *{
             padding: 0;
             margin: 0;
         }
         body{
-            background-image: linear-gradient(to bottom, #00B9E8, #50C878);
+            background-image: linear-gradient(#eee3ab, #D9CFC1);
+            color: #80a1c1;
             height: 100vh;
             overflow: auto;
         }
-
         form{
             position: absolute;
-            width: 14vw;
-            height: fit-content;
-            top: 40vh;
-            left: 40vw;
+            width: 30%;
+            height: 40vw;
+            top: 50%;
+            left: 50%;
+            transform: translate(-60%, -50%);
 
-            border: 1px solid black;
-            border-radius: 10px;
-            padding: 15px;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            border: 3px solid rgba(17, 17, 17, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         form > label{
-            margin: 4px;
+            position: relative;
+            font-size: 40px;
+            text-align: center;
+            margin-top: 50px;
+            text-shadow: 2px 1px 2px #dfae77;
         }
-        form>input{
+        form > select{
+            position: relative;
+            border: 1px solid rgba(17, 17, 17, 0.5);
+            border-radius: 7px;
+            font-size: 25px;
             background-color: transparent;
-            margin-top: 5px;
-            border: 1px solid yellow;
-            border-radius: 5px;
-            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            color:#9b4333;
+            margin-top: 75px;
+            padding: 5px;
+            text-align: center;
+            text-shadow: 2px 1px 2px #dfae77;
         }
-        form>select{
-            background-color: transparent;
-            margin-top: 5px;
-            border: 1px solid yellow;
-            border-radius: 5px;
-            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        .op{
+            background-color: #191b1b;
+            color: #99e1d9;
         }
-        
         form > button{
             position: relative;
-            top: 95%;
+            border: 1px solid rgba(17, 17, 17, 0.5);
+            border-radius: 7px;
+            width: 40%;
+            height: 8%;
+            font-size: larger;
+            text-shadow: 2px 1px 2px #dfae77;
+
             background-color: transparent;
-            border-radius: 5px;
-            border: 1px solid yellow;
-            width: 25%;
-            height: auto;
-            margin-bottom: 5px;
-            transition: 0.4s;
+            margin-top: 130px;
+            transition: 0.5s;
+            color: #80a1c1;
         }
-
         form > button:hover{
-            border: 1px solid black;
-            background-color: ghostwhite;
+            background-color: rgba(17, 17, 17, 0.5);
+            border-color: aliceblue;
+            text-shadow: none;
         }
-
         form > a{
             position: relative;
+            margin-top: 50px;
+            font-size: 30px;
+            color: #80a1c1;
             text-decoration: none;
-            font-size: 17px;
-            margin-top: 10px;
-            color: black;
-            transition: 0.4s;
+            transition: 0.5s;
         }
-        form > a:hover{
+        form >a:hover{
             text-decoration: underline;
         }
+
     </style>
 </head>
 <body>
     <form action="/wynikPreferencji" method="post">
         <label>Preferencje użytkownika dotyczące gier:</label>
         <select name="selector" id="selector">Wybierz:
-        <option value="co_op">Co-op</option>    
-        <option value="campaign">campaign</option>    
-        <option value="versus">Versus</option>    
-        <option value="history">History of developing</option>    
+        <option value="co_op" class="op">Co-op</option>    
+        <option value="campaign" class="op">campaign</option>    
+        <option value="versus" class="op">Versus</option>    
+        <option value="history" class="op">History of developing</option>    
         </select>
         <br><br>
         <button type="submit">Wyślij</button><br>

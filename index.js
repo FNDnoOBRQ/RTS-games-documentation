@@ -11,7 +11,44 @@ app.use(express.urlencoded({extended: true}));
 app.use(cookieParser());
 
 app.get('/szukaj/{:optionalArgument}', (req, res) => {    
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Potwierdzenie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h3>Przykład zastosowania \'encodeUri\':</h3><p>${req.params.optionalArgument}<p><a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 20px;
+            color: #99e1d9;
+        }
+        p:nth-of-type(1){
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>       
+    <p>Przykład zastosowania \'encodeUri\':</p>
+    <p>${req.params.optionalArgument}<p>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 app.get('/szukaj', (req, res)=>{
@@ -99,7 +136,39 @@ app.get('/error', (req, res)=>{
  
 app.get('/potwierdzenie', (req, res) =>{
     fs.writeFile('error.txt', "", err=>{if(err) throw err;});
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Potwierdzenie</title><style>*{margin: 0;padding: 0;}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Message has been accepted!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 30px;
+            color: #99e1d9;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>       
+    <p>Wiadomość została przesłana!</p>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 
@@ -124,8 +193,57 @@ app.post('/wynikPreferencji', (req, res) =>{
 });
 
 app.get('/ostatecznyWynikPreferecji', (req, res)=>{
-    res.send(`
-        <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cookies</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}ol > li{background-color: black;color: ghostwhite;}a{background-color: balck;color: ghostwhite;text-decoration: none;}button{background-color: transparent;border: 1px solid azure;        }</style></head><body><h3>Cookies:</h3><ol start='999'><li>${req.cookies.kategoria}</li><li>${req.cookies.cookie1}</li></ol><br><button><a href='/usunCiasteczka'>Delete cookies</a></button></body></html>`);
+    res.send(`<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 22px;
+            color: #99e1d9;
+        }
+        p:nth-of-type(1){
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        button{
+            margin: 10px auto 20px auto;
+            background-color: transparent;
+            border-radius: 3px;
+            border: 1px solid #f0f7f4;
+            color: #99e1d9;
+            width: 140px;
+            height: 35px;
+            line-height: 35px;
+            text-aling: center;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>       
+    <p>Cookies:</p>
+    <p>${req.cookies.kategoria}</p>
+    <p>${req.cookies.cookie1}</p>
+    <button><a href='/usunCiasteczka'>Usuń ciasteczka</a></button><br>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 app.get('/preferencje', (req, res) => {
@@ -147,16 +265,79 @@ app.get('/pobierz', (req, res) =>{
 
 //danes path
 app.all('/dane', (req, res)=>{
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Żądanie</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Informacja:<br></h1>
-        <p>Metoda żądania: ${req.method}</p><br>
-        <p>Adres żądania: ${req.originalUrl}</p><br>
-        <p>Ip klienta: ${req.ip}</p><br><br>
-        <a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 30px;
+            color: #99e1d9;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>       
+    <p>Metoda żądania: ${req.method}</p><br>
+    <p>Adres żądania: ${req.originalUrl}</p><br>
+    <p>Ip klienta: ${req.ip}</p><br><br>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 //status's path
 app.get('/status', (req, res)=>{
-    res.set('X-Serwis', "MojaStrona").send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moja Strona</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}</style></head><body><h1>Serwer działa poprawnie!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.set('X-Serwis', "MojaStrona").send(`
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 30px;
+            color: #99e1d9;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>
+    <p>Serwer działa poprawnie</p>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 //opis's path
@@ -174,7 +355,40 @@ app.get('/api', (req, res) =>{
 //Except this one...
 
 app.use('/{:anything}', (req, res) => {
-    res.send(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NotFound :(</title><style>@font-face {font-family: PennyLane;src: url(PennyLaneCorrodedBold.ttf);}*{margin: 0;padding: 0; font-family: PennyLane}body{margin: 5px;letter-spacing: 2px;word-spacing: 4px;background-color: black;color: ghostwhite;}a{text-decoration: none;}</style></head><body><h1>404 Not found!<br></h1><a href="/">Powrót</a></body></html>`);
+    res.send(`<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            background-color: #191b1b;
+        }
+        p{
+            font-size: 30px;
+            color: #99e1d9;
+            font-style: bold;
+        }
+        a{
+            text-decoration: none;
+            font-size: 18px;
+            color: #679ea1;
+        }
+        a:hover{
+            color: #f0f7f4;
+        }
+    </style>
+</head>
+<body>
+    <p>404 Not found!</p>
+    <a href="/">Powrót</a>
+</body>
+</html>`);
 });
 
 

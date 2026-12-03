@@ -4,17 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RTS games</title>
-    <link rel="icon" type="image/x-icon" href='icon.png'>
+    <link rel="icon" type="image/x-icon" href='/assets/images/icon.png'>
 
 
     <style>
         @font-face {
             font-family: BlackDivision;
-            src: url(BlackDivision-Regular.ttf);
-        }
-        @font-face {
-            font-family: MerryCold;
-            src: url(MerryColdDEMO.otf);
+            src: url(/assets/fonts/BlackDivision-Regular.ttf);
         }
         *{
     padding: 0;
@@ -25,10 +21,8 @@ body{
     height: 100vh;
     overflow: auto;
 }
-img{
-    width: 300px;
-    height: 200px;
-}
+
+/* navigation */
 
 nav{
     transform: translateY(-78px);
@@ -43,7 +37,6 @@ nav{
     transition: ease-in-out 0.4s;
     border-bottom: 3px solid black;
 }
-
 nav div{
     height: 50px;
     width: auto;
@@ -57,12 +50,10 @@ nav div{
     border: 2px solid rgba(27, 27, 27, 0.5);
     transition: 0.3s;
 }
-
 nav div:hover{
-    background-color: #1b1b1b;
-        background-color: rgba(98, 93, 93, 0.75);
-}
+    background-color: rgba(98, 93, 93, 0.75);
 
+}
 a{
     text-decoration: none;
     color: #80A1C1;
@@ -77,7 +68,6 @@ a{
     transition: 0.5s;
     position: relative;
 }
-
 button.showMenu span {
     display: inline-block;
     width: 70%;
@@ -88,7 +78,6 @@ button.showMenu span {
     left: 50%;
     transform: translateX(-50%);
 }
-
 button.showMenu span:before,
 button.showMenu span:after {
     content: '';
@@ -100,14 +89,16 @@ button.showMenu span:after {
     left: 50%;
     transform: translateX(-50%);
 }
-
 button.showMenu span:before {
     top: -7px;
 }
-
 button.showMenu span:after {
     top: 7px;
 }
+
+
+
+/* main part + sections */
 
 main{
     display: flex;
@@ -120,13 +111,17 @@ main h1{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: 50px;
     margin-bottom: 50px;
+    color: #80a1c1;
+    text-shadow: 3px 2px 3px #dfae77;
 }
 main p{
     margin: 20px auto 40px auto;
     width: 50%;
-    font-size: large;
+    font-size: 20px;
     letter-spacing: 2px;
-    word-spacing: 4px;
+    word-spacing: 1px;
+    color: #80a1c1;
+    text-shadow: 3px 2px 3px #dfae77;
 }
 main hr{
     width: 60%;
@@ -135,7 +130,6 @@ main hr{
     border-bottom: black;
     margin-bottom: 40px;
 }
-
 
     section{
         display: flex;
@@ -154,8 +148,10 @@ main hr{
         transition: 0.4s;
     }
     section > p{
-        font-family: BlackDivision;
+        /* font-family: BlackDivision; */
         font-size: 20px;
+        color: #80a1c1; 
+        text-shadow: 2px 2px 3px #dfae77;
     }
     section:nth-of-type(even){
         float: right;
@@ -169,6 +165,11 @@ main hr{
         font-style: bold;
         font-size: 30px;
         padding-bottom: 10px;
+        color: #80a1c1;
+         text-shadow: 3px 2px 3px #dfae77;
+    }
+    section:hover > *{
+        text-shadow: none
     }
 
     section > a{
@@ -187,14 +188,6 @@ main hr{
         color: #eee3ab;
     }
 
-    main > p, section > p{
-            color: #80a1c1;
-            text-shadow: 4px 4px 8px rgba(208,115,92,0.38);
-    }
-    main > h1, section > h3{
-        color: #80a1c1;
-        text-shadow: 4px 4px 8px rgba(208,115,92,0.38);
-    }
 
 
     </style>
