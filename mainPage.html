@@ -21,7 +21,7 @@
     margin: 0;
 }
 body{
-    background-image: linear-gradient(to bottom, #00B9E8, #50C878);
+    background-image: linear-gradient(#eee3ab, #D9CFC1);
     height: 100vh;
     overflow: auto;
 }
@@ -38,10 +38,10 @@ nav{
     justify-content: center;
     flex-direction: row;
     width: 100%;
-    background-color: black;
+    background-color: transparent;
     height: 75px;
     transition: ease-in-out 0.4s;
-    border-bottom: 3px solid rgb(115, 119, 117);
+    border-bottom: 3px solid black;
 }
 
 nav div{
@@ -54,18 +54,18 @@ nav div{
     margin: 10px;
     padding-left: 5px;
     padding-right: 5px;
-    border: 2px solid yellow;
+    border: 2px solid rgba(27, 27, 27, 0.5);
     transition: 0.3s;
 }
 
 nav div:hover{
     background-color: #1b1b1b;
-    border-color: orange;
+        background-color: rgba(98, 93, 93, 0.75);
 }
 
 a{
     text-decoration: none;
-    color: aliceblue;
+    color: #80A1C1;
 }
 .showMenu {
     width: 40px;
@@ -118,7 +118,6 @@ main{
 }
 main h1{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    /* font-family: MerryCold; */
     font-size: 50px;
     margin-bottom: 50px;
 }
@@ -128,7 +127,6 @@ main p{
     font-size: large;
     letter-spacing: 2px;
     word-spacing: 4px;
-    font-family: BlackDivision;
 }
 main hr{
     width: 60%;
@@ -176,16 +174,26 @@ main hr{
     section > a{
         transition: 0.4s;
         padding-bottom: 10px;
+        color: rgba(27, 27, 27, 0.5);
     }
 
     section:hover{
         color: ghostwhite;
-        border-color: yellow;
-        background-color: rgba(37, 35, 35, 0.75);
+        border-color: ghostwhite;
+        background-color: rgba(98, 93, 93, 0.75);
     }
     section:hover > a{
         text-decoration: underline;
-        color: rgb(59, 16, 129);
+        color: #eee3ab;
+    }
+
+    main > p, section > p{
+            color: #80a1c1;
+            text-shadow: 4px 4px 8px rgba(208,115,92,0.38);
+    }
+    main > h1, section > h3{
+        color: #80a1c1;
+        text-shadow: 4px 4px 8px rgba(208,115,92,0.38);
     }
 
 
